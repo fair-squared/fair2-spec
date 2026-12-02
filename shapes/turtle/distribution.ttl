@@ -100,6 +100,7 @@ fair2s:FileSetShape
     ] ;
     sh:property [
         sh:path cr:containedIn ;
-        sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class cr:FileObject ] [ sh:class cr:FileSet ] ) ;
+        sh:message "containedIn must name a FileObject or FileSet of the document's distribution." ;
         sh:description "The archive or manifest the files come from, by its @id." ;
     ] .

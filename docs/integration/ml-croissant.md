@@ -236,6 +236,11 @@ used in `recordSet[].field[].source.fileObject["@id"]`. Any mismatch causes
 `mlcroissant` to silently drop the source mapping; the RecordSet will be
 unloadable without any validation error.
 
+`fair2s:SourceShape` checks it: `source.fileObject` (and `source.fileSet`) must
+name a FileObject (or FileSet) of the document. The @ids are compared as IRIs,
+so a relative @id and its absolute form under the context's `@base` match;
+`mlcroissant` loads both.
+
 ### Rule 6 — FileObject `@type` MUST be `cr:FileObject`
 
 Distribution entries MUST declare `"@type": "cr:FileObject"` (which resolves

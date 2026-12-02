@@ -7,6 +7,7 @@
         "xsd": "http://www.w3.org/2001/XMLSchema#",
         "fair2": "https://fair2.ai/ns/",
         "fair2s": "https://fair2.ai/shapes/",
+        "cr": "http://mlcommons.org/croissant/",
         "sh:path": {
             "@type": "@id"
         },
@@ -22,6 +23,9 @@
         "sh:datatype": {
             "@type": "@id"
         },
+        "sh:class": {
+            "@type": "@id"
+        },
         "sh:or": {
             "@container": "@list"
         }
@@ -33,6 +37,12 @@
             "sh:nodeKind": "sh:IRI",
             "sh:description": "Validates the high-level sections of the methodology (e.g., Research Design).",
             "sh:property": [
+                {
+                    "sh:path": "fair2:next",
+                    "sh:class": "fair2:Section",
+                    "sh:description": "The section following this one.",
+                    "sh:message": "next must lead to a section of the document."
+                },
                 {
                     "sh:path": "prov:used",
                     "sh:nodeKind": "sh:IRI",
@@ -50,11 +60,6 @@
                             "sh:node": "fair2s:StepCaseShape"
                         }
                     ]
-                },
-                {
-                    "sh:path": "fair2:next",
-                    "sh:nodeKind": "sh:IRI",
-                    "sh:description": "The section following this one."
                 },
                 {
                     "sh:path": "schema:description",
@@ -76,8 +81,19 @@
             "sh:property": [
                 {
                     "sh:path": "fair2:generated",
-                    "sh:nodeKind": "sh:IRI",
-                    "sh:description": "Lineage link to RecordSet fields."
+                    "sh:description": "Lineage link to RecordSet fields.",
+                    "sh:message": "generated must lead to a field, record set or source code of the document.",
+                    "sh:or": [
+                        {
+                            "sh:class": "cr:Field"
+                        },
+                        {
+                            "sh:class": "cr:RecordSet"
+                        },
+                        {
+                            "sh:class": "schema:SoftwareSourceCode"
+                        }
+                    ]
                 },
                 {
                     "sh:path": "prov:used",
@@ -91,6 +107,21 @@
                     "sh:description": "Standardized requirement for nested substeps."
                 },
                 {
+                    "sh:path": "fair2:next",
+                    "sh:message": "next must lead to a step, substep or step case of the document.",
+                    "sh:or": [
+                        {
+                            "sh:class": "fair2:Step"
+                        },
+                        {
+                            "sh:class": "fair2:Substep"
+                        },
+                        {
+                            "sh:class": "fair2:StepCase"
+                        }
+                    ]
+                },
+                {
                     "sh:path": "schema:description",
                     "sh:minCount": 1,
                     "sh:node": "fair2s:TextShape"
@@ -98,10 +129,6 @@
                 {
                     "sh:path": "schema:name",
                     "sh:minCount": 1
-                },
-                {
-                    "sh:path": "fair2:next",
-                    "sh:nodeKind": "sh:IRI"
                 }
             ],
             "sh:targetClass": "fair2:Step"
@@ -117,6 +144,21 @@
                     "sh:description": "Source documents or scripts used in this substep."
                 },
                 {
+                    "sh:path": "fair2:next",
+                    "sh:message": "next must lead to a step, substep or step case of the document.",
+                    "sh:or": [
+                        {
+                            "sh:class": "fair2:Step"
+                        },
+                        {
+                            "sh:class": "fair2:Substep"
+                        },
+                        {
+                            "sh:class": "fair2:StepCase"
+                        }
+                    ]
+                },
+                {
                     "sh:path": "schema:description",
                     "sh:minCount": 1,
                     "sh:node": "fair2s:TextShape"
@@ -124,10 +166,6 @@
                 {
                     "sh:path": "schema:name",
                     "sh:minCount": 1
-                },
-                {
-                    "sh:path": "fair2:next",
-                    "sh:nodeKind": "sh:IRI"
                 }
             ],
             "sh:targetClass": "fair2:Substep"
@@ -146,14 +184,36 @@
                 },
                 {
                     "sh:path": "fair2:next",
-                    "sh:nodeKind": "sh:IRI",
-                    "sh:description": "The default 'else' or 'next' path."
+                    "sh:description": "The default 'else' or 'next' path.",
+                    "sh:message": "next must lead to a step, substep or step case of the document.",
+                    "sh:or": [
+                        {
+                            "sh:class": "fair2:Step"
+                        },
+                        {
+                            "sh:class": "fair2:Substep"
+                        },
+                        {
+                            "sh:class": "fair2:StepCase"
+                        }
+                    ]
                 },
                 {
                     "sh:path": "fair2:nextTrue",
                     "sh:minCount": 1,
-                    "sh:nodeKind": "sh:IRI",
-                    "sh:description": "The path taken if the condition is met."
+                    "sh:description": "The path taken if the condition is met.",
+                    "sh:message": "nextTrue must lead to a step, substep or step case of the document.",
+                    "sh:or": [
+                        {
+                            "sh:class": "fair2:Step"
+                        },
+                        {
+                            "sh:class": "fair2:Substep"
+                        },
+                        {
+                            "sh:class": "fair2:StepCase"
+                        }
+                    ]
                 },
                 {
                     "sh:path": "schema:description",

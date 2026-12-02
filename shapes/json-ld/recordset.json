@@ -1,5 +1,6 @@
 {
     "@context": {
+        "prov": "http://www.w3.org/ns/prov#",
         "schema": "https://schema.org/",
         "sh": "http://www.w3.org/ns/shacl#",
         "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
@@ -18,6 +19,9 @@
             "@type": "@id"
         },
         "sh:nodeKind": {
+            "@type": "@id"
+        },
+        "sh:class": {
             "@type": "@id"
         },
         "sh:targetObjectsOf": {
@@ -104,6 +108,24 @@
                     "sh:message": "Name must be a string or a language-tagged string."
                 },
                 {
+                    "sh:path": "prov:wasGeneratedBy",
+                    "sh:message": "wasGeneratedBy must lead to an activity or a step of the document.",
+                    "sh:or": [
+                        {
+                            "sh:class": "prov:Activity"
+                        },
+                        {
+                            "sh:class": "fair2:Step"
+                        },
+                        {
+                            "sh:class": "fair2:Substep"
+                        },
+                        {
+                            "sh:class": "fair2:StepCase"
+                        }
+                    ]
+                },
+                {
                     "sh:path": "schema:description",
                     "sh:minCount": 1,
                     "sh:node": "fair2s:TextShape"
@@ -174,13 +196,15 @@
             "sh:property": [
                 {
                     "sh:path": "cr:fileObject",
-                    "sh:nodeKind": "sh:IRI",
-                    "sh:description": "The @id of the FileObject this field is extracted from."
+                    "sh:class": "cr:FileObject",
+                    "sh:description": "The @id of the FileObject this field is extracted from.",
+                    "sh:message": "source.fileObject must name a FileObject of the document's distribution."
                 },
                 {
                     "sh:path": "cr:fileSet",
-                    "sh:nodeKind": "sh:IRI",
-                    "sh:description": "The @id of the FileSet this field is extracted from."
+                    "sh:class": "cr:FileSet",
+                    "sh:description": "The @id of the FileSet this field is extracted from.",
+                    "sh:message": "source.fileSet must name a FileSet of the document's distribution."
                 },
                 {
                     "sh:path": "cr:extract",

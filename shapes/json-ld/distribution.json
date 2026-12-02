@@ -22,6 +22,9 @@
         "sh:datatype": {
             "@type": "@id"
         },
+        "sh:class": {
+            "@type": "@id"
+        },
         "sh:or": {
             "@container": "@list"
         }
@@ -106,8 +109,16 @@
                 },
                 {
                     "sh:path": "cr:containedIn",
-                    "sh:nodeKind": "sh:IRI",
-                    "sh:description": "The archive or manifest the files come from, by its @id."
+                    "sh:description": "The archive or manifest the files come from, by its @id.",
+                    "sh:message": "containedIn must name a FileObject or FileSet of the document's distribution.",
+                    "sh:or": [
+                        {
+                            "sh:class": "cr:FileObject"
+                        },
+                        {
+                            "sh:class": "cr:FileSet"
+                        }
+                    ]
                 },
                 {
                     "sh:path": "schema:encodingFormat",

@@ -127,7 +127,7 @@ requirements above do not apply.
 | `schema:encodingFormat` | `fair2s:TextShape` | `[1..∞]` | Yes |
 | `cr:includes` | `fair2s:TextShape` (glob) | `[1..∞]` | Yes |
 | `cr:excludes` | `fair2s:TextShape` (glob) | `[0..∞]` | No |
-| `cr:containedIn` | `sh:IRI` (an archive or manifest distribution) | `[0..∞]` | No |
+| `cr:containedIn` | `cr:FileObject` or `cr:FileSet` of the document (an archive or manifest distribution) | `[0..∞]` | No |
 
 Without `containedIn`, the patterns select files shipped in the package itself.
 
@@ -425,13 +425,15 @@ and where they sat in the list.
 | `cr:dataType` | IRI | `[1..∞]` | Yes |
 | `cr:source` | `fair2s:SourceShape` | `[1..∞]` | Yes |
 | `fair2:role` | `xsd:string` | `[0..1]` | No |
+| `prov:wasGeneratedBy` | `prov:Activity`, `fair2:Step`, `fair2:Substep` or `fair2:StepCase` of the document | `[0..∞]` | No |
 | `schema:description` | `xsd:string` | `[1..∞]` | Yes |
 | `schema:name` | `xsd:string` | `[1..∞]` | Yes |
 
 <details markdown="1"><summary>Constraint notes</summary>
 
 - **cr:dataType**: The semantic type of the data (e.g., `schema:Float`).
-- **cr:source**: The file the values come from — a `cr:fileObject` or a `cr:fileSet` — and, through `cr:extract`/`cr:column`, the column.
+- **cr:source**: The file the values come from — a `cr:fileObject` or a `cr:fileSet` — and, through `cr:extract`/`cr:column`, the column. It must name a `cr:FileObject` or `cr:FileSet` of the document's distribution.
+- **prov:wasGeneratedBy**: If provided, it must lead to an activity or a step of the document.
 - **fair2:role**: One of `identifier`, `dimension`, `measure`, `count`, `category`, `datetime`, `geo`, `filemeta`.
 - **schema:description**: Each Field must include a human-readable description.
 - **schema:name**: Each Field must have a name.
@@ -518,7 +520,7 @@ same order on both sides. `fair2:matchedCount`, `fair2:sourceDistinct`,
 | `fair2:step` | `fair2s:MethodStepShape` or `fair2s:StepCaseShape` | `[1..∞]` | Yes |
 | `schema:description` | `xsd:string` | `[1..∞]` | Yes |
 | `schema:name` | `xsd:string` | `[1..∞]` | Yes |
-| `fair2:next` | `sh:IRI` | `[0..∞]` | No |
+| `fair2:next` | `fair2:Section` of the document | `[0..∞]` | No |
 | `prov:used` | `sh:IRI` | `[0..∞]` | No |
 
 <details markdown="1"><summary>Constraint notes</summary>
@@ -526,7 +528,7 @@ same order on both sides. `fair2:matchedCount`, `fair2:sourceDistinct`,
 - **fair2:step**: Each Section must contain at least one Step or StepCase.
 - **schema:description**: Each Section must include a description summarizing the methodological context.
 - **schema:name**: Each Section must include a section name.
-- **fair2:next**: A Section may reference the next section by IRI.
+- **fair2:next**: A Section may reference the next section by IRI; it must be a section of the document.
 - **prov:used**: A Section may reference source documents or scripts (DigitalDocument or SoftwareSourceCode nodes) that were consulted during this section.
 - `fair2:MethodSection` is a legacy alias for `fair2:Section`, retained for backward compatibility; the shape targets `fair2:Section`.
 
@@ -694,8 +696,8 @@ same order on both sides. `fair2:matchedCount`, `fair2:sourceDistinct`,
 
 | Property | Type | Cardinality | Mandatory |
 |---|---|---|---|
-| `fair2:generated` | `sh:IRI` | `[0..∞]` | No |
-| `fair2:next` | `sh:IRI` | `[0..∞]` | No |
+| `fair2:generated` | `cr:Field`, `cr:RecordSet` or `schema:SoftwareSourceCode` of the document | `[0..∞]` | No |
+| `fair2:next` | `fair2:Step`, `fair2:Substep` or `fair2:StepCase` of the document | `[0..∞]` | No |
 | `fair2:substep` | `fair2s:MethodSubstepShape` | `[0..∞]` | No |
 | `prov:used` | `sh:IRI` | `[0..∞]` | No |
 | `schema:description` | `xsd:string` | `[1..∞]` | Yes |
@@ -703,8 +705,8 @@ same order on both sides. `fair2:matchedCount`, `fair2:sourceDistinct`,
 
 <details markdown="1"><summary>Constraint notes</summary>
 
-- **fair2:generated**: If provided, 'generated' should reference produced data elements (e.g., fields, recordSets) by IRI.
-- **fair2:next**: If provided, 'next' should reference the following step using an IRI.
+- **fair2:generated**: If provided, 'generated' should reference produced data elements (e.g., fields, recordSets) by IRI; each must be a node of the document.
+- **fair2:next**: If provided, 'next' should reference the following step using an IRI; it must be a step of the document.
 - **fair2:substep**: Substeps may be defined as nested procedural components.
 - **prov:used**: Step may reference source documents or scripts (DigitalDocument or SoftwareSourceCode nodes) that were used as inputs for this step.
 - **schema:description**: Each Step must include a description detailing actions or parameters.
@@ -718,14 +720,14 @@ same order on both sides. `fair2:matchedCount`, `fair2:sourceDistinct`,
 
 | Property | Type | Cardinality | Mandatory |
 |---|---|---|---|
-| `fair2:next` | `sh:IRI` | `[0..∞]` | No |
+| `fair2:next` | `fair2:Step`, `fair2:Substep` or `fair2:StepCase` of the document | `[0..∞]` | No |
 | `prov:used` | `sh:IRI` | `[0..∞]` | No |
 | `schema:description` | `xsd:string` | `[1..∞]` | Yes |
 | `schema:name` | `xsd:string` | `[1..∞]` | Yes |
 
 <details markdown="1"><summary>Constraint notes</summary>
 
-- **fair2:next**: If provided, 'next' should reference the subsequent substep.
+- **fair2:next**: If provided, 'next' should reference the subsequent substep; it must be a step of the document.
 - **prov:used**: Substep may reference source documents or scripts used as inputs.
 - **schema:description**: Each Substep must include a descriptive text.
 - **schema:name**: Each Substep must include a name.
@@ -743,16 +745,16 @@ Conditional branching within a method. StepCase items sit in the same `fair2:ste
 | `schema:name` | `xsd:string` | `[1..∞]` | Yes |
 | `schema:description` | `xsd:string` | `[1..∞]` | Yes |
 | `fair2:qualifiedUsage` | `xsd:string` | `[1..∞]` | Yes |
-| `fair2:nextTrue` | `sh:IRI` | `[1..∞]` | Yes |
-| `fair2:next` | `sh:IRI` | `[0..∞]` | No |
+| `fair2:nextTrue` | `fair2:Step`, `fair2:Substep` or `fair2:StepCase` of the document | `[1..∞]` | Yes |
+| `fair2:next` | `fair2:Step`, `fair2:Substep` or `fair2:StepCase` of the document | `[0..∞]` | No |
 
 <details markdown="1"><summary>Constraint notes</summary>
 
 - **schema:name**: Each StepCase must include a condition label.
 - **schema:description**: Each StepCase must include a description of what the branch does and why.
 - **fair2:qualifiedUsage**: The `if` condition governing the branch, as a string.
-- **fair2:nextTrue**: The path taken when the condition is met, referenced by IRI.
-- **fair2:next**: Optionally, the default `else` / fallthrough path.
+- **fair2:nextTrue**: The path taken when the condition is met, referenced by IRI; it must be a step of the document.
+- **fair2:next**: Optionally, the default `else` / fallthrough path, also a step of the document.
 
 </details>
 
