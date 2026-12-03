@@ -85,7 +85,7 @@
 - **schema:keywords**: Dataset must include at least one keyword.
 - **schema:license**: Dataset must declare an open license IRI.
 - **schema:name**: Dataset must include a name.
-- **schema:spatialCoverage**: Dataset may specify spatial coverage information.
+- **schema:spatialCoverage**: Dataset may specify spatial coverage information, as a `Place` node with a name or a geo, never a plain string.
 - **schema:subjectOf**: Dataset may reference CreativeWorks (e.g., landing page, sameAs links).
 - **schema:temporalCoverage**: Dataset may specify the temporal coverage as an ISO 8601 date or interval — a single date (`2008`), a closed interval (`1995-01-01/2023-12-31`), or an open-ended interval (`2013-12-19/..`). This format is required by Google Dataset Search; the shape enforces it with `sh:pattern`.
 - **schema:url**: Dataset must include its canonical landing-page URL.
@@ -653,7 +653,9 @@ same order on both sides. `fair2:matchedCount`, `fair2:sourceDistinct`,
 
 <details markdown="1"><summary>Constraint notes</summary>
 
-- A `Place` may carry a name, description, and identifier.
+- A spatial coverage is a node (a `Place` or a subtype such as `Country`), never a plain string.
+- It must carry a `schema:name` or a `schema:geo`, so that it says where; a description alone is not enough. This applies to nested Places too.
+- A `Place` may also carry a description and identifier.
 - **schema:geo**: a geometry, either a `GeoShape` (bounding box / polygon) or a `GeoCoordinates` point.
 - **schema:geoWithin**: an enclosing region.
 - **schema:containsPlace**: nested Places — the shape is recursive.
