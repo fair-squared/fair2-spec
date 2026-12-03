@@ -84,6 +84,26 @@
         {
             "@id": "fair2s:SpatialCoverageShape",
             "@type": "sh:NodeShape",
+            "sh:nodeKind": "sh:BlankNodeOrIRI",
+            "sh:message": "A spatial coverage must be a Place node with a name or a geo, not a string.",
+            "sh:or": [
+                {
+                    "sh:property": [
+                        {
+                            "sh:path": "schema:name",
+                            "sh:minCount": 1
+                        }
+                    ]
+                },
+                {
+                    "sh:property": [
+                        {
+                            "sh:path": "schema:geo",
+                            "sh:minCount": 1
+                        }
+                    ]
+                }
+            ],
             "sh:property": [
                 {
                     "sh:path": "schema:identifier",

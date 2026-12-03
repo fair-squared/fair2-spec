@@ -104,6 +104,11 @@
             "sh:message": "Name must be a string or a language-tagged string."
         },
         {
+            "sh:path": "schema:spatialCoverage",
+            "sh:node": "fair2s:SpatialCoverageShape",
+            "sh:message": "spatialCoverage must be a Place node with a name or a geo (GeoShape or GeoCoordinates), not a string."
+        },
+        {
             "sh:path": "schema:temporalCoverage",
             "sh:node": "fair2s:TextShape",
             "sh:message": "temporalCoverage must be an ISO 8601 date or interval (e.g. '1995-01-01/2023-12-31') for Google Dataset Search compliance.",
@@ -180,10 +185,6 @@
         {
             "sh:path": "fair2s:socialMedia",
             "sh:node": "fair2s:SocialMediaShape"
-        },
-        {
-            "sh:path": "schema:spatialCoverage",
-            "sh:node": "fair2s:SpatialCoverageShape"
         },
         {
             "sh:path": "cr:citeAs",
